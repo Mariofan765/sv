@@ -634,6 +634,35 @@
   color: var(--muted);
 }
 
+/* Ошибки валидации формы */
+.field.has-error input {
+  border-bottom-color: #8c2f26;
+}
+
+.field .field-error {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  color: #8c2f26;
+}
+
+.form-message {
+  grid-column: 1 / -1;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  padding: 12px 16px;
+  border-radius: 2px;
+}
+
+.form-message.success {
+  background: #dce8d5;
+  color: var(--sage-dark);
+}
+
+.form-message.error {
+  background: #ecd9d5;
+  color: #7a3b34;
+}
+
 .choice-group {
   gap: 10px;
 }

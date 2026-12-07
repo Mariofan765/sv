@@ -1,8 +1,7 @@
 import '../App.css';
 
 const contacts = [
-  { role: 'Анна, невеста', phone: '+7 980 538-92-98', href: 'tel:+79805389298' },
-  { role: 'Алексей, жених', phone: '+7 910 285-78-95', href: 'tel:+79102857895' },
+  { role: 'Алла, организатор', phone: '+7 960 123 71 05', href: 'tel:+79601237105' },
 ];
 
 function Contact() {

@@ -1,6 +1,72 @@
+import { useState, useRef } from 'react';
 import '../App.css';
 
+// ФИО: минимум три слова (фамилия имя отчество или три слова для пары), только буквы/дефис/пробелы
+const NAME_RE = /^[А-Яа-яЁёA-Za-z]+(?:[ -][А-Яа-яЁёA-Za-z]+){2,}$/;
+
+// Телефон: +7 и 10 цифр после кода (допускаются скобки, пробелы, дефисы как разделители)
+const PHONE_RE = /^\+7 \d{3} \d{3}-\d{2}-\d{2}$/;
+
+function normalizePhone(raw) {
+  const digits = String(raw).replace(/\D/g, '');
+  let national = null;
+  if (digits.length === 10) national = digits; // 89001234567 → 9001234567
+  else if (digits.length === 11 && digits[0] === '7') national = digits.slice(1);
+  else if (digits.length === 11 && digits[0] === '8') national = digits.slice(1);
+  if (!national || !national.startsWith('9')) return null; // мобильный: код начинается с 9
+  return `+7 ${national.slice(0, 3)} ${national.slice(3, 6)}-${national.slice(6, 8)}-${national.slice(8, 10)}`;
+}
+
 function RSVP() {
+  const [status, setStatus] = useState('idle'); // idle | sending | saved | error
+  const [errors, setErrors] = useState({});
+  const formRef = useRef(null);
+
+  const validate = () => {
+    const next = {};
+    const name = String(formRef.current.name.value).trim().replace(/\s+/g, ' ');
+    if (!NAME_RE.test(name)) {
+      next.name = 'Укажите ФИО полностью — три слова через пробел (например, Иванов Иван Иванович).';
+    }
+    const phone = normalizePhone(formRef.current.phone.value);
+    if (!phone || !PHONE_RE.test(phone)) {
+      next.phone = 'Укажите телефон в формате +7 900 000-00-00.';
+    }
+    setErrors(next);
+    return Object.keys(next).length === 0 ? { name, phone } : null;
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (status === 'sending') return;
+
+    const values = validate();
+    if (!values) {
+      setStatus('idle');
+      // Подскроллим к первому ошибочному полю
+      formRef.current.querySelector('.field-error')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+
+    setStatus('sending');
+    try {
+      const res = await fetch('/api/rsvp', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...values, guests: formRef.current.guests.value }),
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      setStatus('saved');
+      formRef.current.reset();
+      setErrors({});
+    } catch (err) {
+      console.error('RSVP save failed:', err);
+      setStatus('error');
+    }
+  };
+
+  const onFieldChange = (field) => () => setErrors((prev) => ({ ...prev, [field]: undefined }));
+
   return (
     <section id="rsvp" className="section rsvp-section">
       <div className="rsvp-intro">
@@ -13,16 +79,19 @@ function RSVP() {
         <strong className="rsvp-deadline">Ответьте, пожалуйста, до 1 июня 2027 года</strong>
       </div>
 
-      <form className="rsvp-form" onSubmit={(e) => e.preventDefault()}>
-        <div className="field full">
+      <form className="rsvp-form" onSubmit={handleSubmit} ref={formRef} noValidate>
+        <div className={`field full${errors.name ? ' has-error' : ''}`}>
           <label htmlFor="name">Ваше имя и фамилия *</label>
-          <input type="text" id="name" name="name" placeholder="Например, Иван и Мария Петровы" required />
-          <span className="hint">Если отвечаете за семью или пару, укажите всех гостей.</span>
+          <input type="text" id="name" name="name" placeholder="Например, Иван и Мария Петровы" onChange={onFieldChange('name')} />
+          {errors.name
+            ? <span className="field-error">{errors.name}</span>
+            : <span className="hint">Если отвечаете за семью или пару, укажите всех гостей.</span>}
         </div>
 
-        <div className="field">
+        <div className={`field${errors.phone ? ' has-error' : ''}`}>
           <label htmlFor="phone">Телефон для связи *</label>
-          <input type="tel" id="phone" name="phone" placeholder="+7 900 000-00-00" required />
+          <input type="tel" id="phone" name="phone" placeholder="+7 900 000-00-00" onChange={onFieldChange('phone')} />
+          {errors.phone && <span className="field-error">{errors.phone}</span>}
         </div>
 
         <div className="field">
@@ -59,27 +128,16 @@ function RSVP() {
           </div>
         </fieldset>
 
-        <fieldset className="field full choice-group">
-          <legend className="field-label">Ваше предпочтение в алкоголе *</legend>
-          <div className="choices">
-            <label className="choice"><input type="radio" name="alcohol" value="white" /> Белое вино</label>
-            <label className="choice"><input type="radio" name="alcohol" value="red" /> Красное вино</label>
-            <label className="choice"><input type="radio" name="alcohol" value="strong" /> Крепкий алкоголь</label>
-            <label className="choice"><input type="radio" name="alcohol" value="none" /> Не употребляю алкоголь</label>
-          </div>
-        </fieldset>
+        {status === 'saved' && (
+          <p className="form-message success">Спасибо! Ваш ответ сохранен. До встречи 31 июля 2027 года 🤍</p>
+        )}
+        {status === 'error' && (
+          <p className="form-message error">Не удалось отправить анкету — похоже, проблема с соединением. Попробуйте еще раз чуть позже.</p>
+        )}
 
-        <div className="field full">
-          <label htmlFor="dance">Под какую песню вы точно выйдете танцевать?</label>
-          <input type="text" id="dance" name="dance" placeholder="Исполнитель — название песни" />
-        </div>
-
-        <div className="field full">
-          <label htmlFor="comment">Комментарий</label>
-          <textarea id="comment" name="comment" rows={4} placeholder="Пожелания, особенности питания или важная информация"></textarea>
-        </div>
-
-        <button type="submit" className="btn submit-btn">Отправить ответ</button>
+        <button type="submit" className="btn submit-btn" disabled={status === 'sending'}>
+          {status === 'sending' ? 'Отправляем…' : 'Отправить ответ'}
+        </button>
         <p className="privacy-note">Ответ увидят только Алексей и Анна.</p>
       </form>
     </section>

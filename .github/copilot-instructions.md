@@ -2,27 +2,24 @@
 
 ## Project Overview
 
-This is a wedding invitation website for Алексей & Анна, scheduled for July 31, 2027. The site is built with React and Vite, featuring a component-based architecture where each section of the wedding page is implemented as an independent React component.
+Wedding invitation single-page site for Алексей & Анна (wedding: July 31, 2027, 16:00). Built with React 19 + Vite 8, plain CSS (no CSS framework), no TypeScript, no test suite. All user-facing content is in Russian.
+
+The project is a pixel-faithful reimplementation of an original site (https://svadba-alekseya-i-anny.honey-betta-6285.chatgpt.site/). Design tokens were extracted from the live original — see `COPY-PLAN.md` for the authoritative design spec and `wedding-page-analysis.md` for content/layout analysis of the source site.
 
 ## Build, Test, and Lint Commands
 
-### Development
 ```bash
-npm run dev          # Start development server with HMR (http://localhost:5173)
-```
-
-### Production
-```bash
-npm run build        # Build for production
+npm run dev          # Dev server with HMR (http://localhost:5173)
+npm run build        # Production build to dist/
 npm run preview      # Preview production build locally
+npm run lint         # ESLint across the project
+npx eslint src/components/RSVP.jsx   # Lint a single file
 ```
 
-### Quality Tools
-```bash
-npm run lint         # Run ESLint on the project
-```
+There is no test framework configured. Validate changes visually via `npm run dev` (browser tools can inspect http://localhost:5173).
 
 ### Docker Deployment
+
 ```bash
 docker compose up -d --build    # Build and start containers
 docker compose ps               # Check container status
@@ -33,81 +30,57 @@ docker compose build --no-cache # Rebuild with fresh dependencies
 
 ## Architecture
 
-### Component Structure
+### Single-Page, Component-per-Section
 
-The application follows a single-page architecture with the following component hierarchy:
-
-```
-src/
-├── main.jsx                    # React root with StrictMode
-├── App.jsx                     # Main app container with countdown timer
-├── App.css                     # Global app styles
-├── index.css                   # Base CSS reset and utilities
-└── components/                 # Section components (most currently commented out)
-    ├── Navbar.jsx              # Navigation menu
-    ├── HeroCard.jsx            # Hero invitation card
-    ├── Intro.jsx               # Welcome message section
-    ├── Timeline.jsx            # Relationship timeline with photos
-    ├── Details.jsx             # Wedding details (calendar, countdown, schedule)
-    ├── Gift.jsx                # Gift suggestions section
-    ├── DressCode.jsx           # Dress code with color palette
-    ├── RSVP.jsx               # Guest registration form
-    ├── Contact.jsx            # Couple contact cards
-    └── Footer.jsx             # Page footer
-```
+`src/App.jsx` renders all sections in a fixed order inside `<main className="paper-main">`: Navbar → HeroCard → Intro → Timeline → Details → DressCode → Gift → RSVP → Contact → Footer. Each section is one component in `src/components/`, with its own co-located `<ComponentName>.css`.
 
 ### Data Flow
 
-- **App.jsx** manages the countdown timer state and passes time values to `Details` component
-- All other components are currently commented out in `App.jsx`, leaving only `HeroCard` active
-- Components receive props where needed (e.g., `countdownDays` prop to `Details`)
+- The wedding date (`2027-07-31T16:00:00`) lives as a hardcoded string inside the countdown `useEffect` in `App.jsx`; it computes `{days, hours, minutes, seconds}` via `setInterval` and passes `countdown` down to `Details`.
+- All other components are self-contained with no props; there is no routing or state library.
 
-### Build Pipeline
+### RSVP Persistence (backend)
 
-The Dockerfile uses a multi-stage build:
-1. **Builder stage**: Installs dependencies, builds production bundle
-2. **Nginx stage**: Serves the built static files with custom nginx configuration
+- The production image serves both the static site and a small Node API from `server/server.mjs` (plain `node:http`, no framework): `POST /api/rsvp` validates input and inserts into the `rsvp` table; any other path falls through to static files with an SPA fallback.
+- The `web` container connects to the separate `db` container (`postgres:16-alpine`) over the compose network via env vars (`PGHOST=db`, etc.). RSVP data survives restarts because it lives in the named volume `pgdata`; only `docker compose down -v` destroys it.
+- The table schema is created idempotently at server startup (`CREATE TABLE IF NOT EXISTS rsvp`). If you change form fields, update both `RSVP.jsx` and the INSERT/query in `server/server.mjs`.
+
+### Admin Panel (/admin)
+
+- `public/admin.html` is a standalone vanilla-JS admin page (login screen + editable table of all RSVP rows). It lives in `public/`, so it's served at `/admin.html` both by the Node server and by Vite dev.
+- Auth: `POST /api/admin/login` with `{password}` sets an HttpOnly session cookie; password comes from `ADMIN_PASSWORD` env (default `wedding2027`). Admin API routes (`/api/admin/rsvp`, `/api/admin/rsvp/:id`) return 401 without a valid session. Sessions are in-memory — restarting the web container logs everyone out.
+- `vite.config.js` proxies `/api` to `http://localhost:3000` so the dev server can talk to the dockerized backend; run the Node server locally with `ADMIN_DISABLED=1 node server/server.mjs PGHOST=localhost` if you want password-free local development.
+
+### Styling System (important)
+
+- Design tokens are CSS custom properties in `src/index.css` (`--paper`, `--ivory`, `--gold`, `--sage`, `--sage-dark`, `--ink`, `--muted`, `--line`, `--font-serif`, `--font-sans`). Use these variables rather than hardcoding colors.
+- The visual concept is a "paper sheet on dark green" layout: body has a fixed radial-gradient background; the main column looks like paper with layered box-shadows. Typography is Georgia serif for headings/body, Arial/sans uppercase for eyebrow labels and buttons — NOT medieval/gothic fonts.
+- `src/medieval-styles.css` belongs to an abandoned "medieval" theme (Cinzel font, gothic borders). Per `COPY-PLAN.md` it should not be used or extended; new styles follow the original site's palette in `index.css`/`App.css`.
+
+### Deployment
+
+Dockerfile is a multi-stage build: Node builder produces the Vite bundle, then Nginx serves it. `nginx.conf` handles SPA fallback (`try_files ... /index.html`), long-lived caching of hashed assets, and gzip. The production domain is svadba-anny-i-alekseya.ru (incl. punycode variants).
 
 ## Key Conventions
 
-### Component Naming
+### Content & Copy
 
-Components follow a consistent naming pattern based on their purpose:
-- `HeroCard` - Main invitation card
-- `Timeline` - Relationship history section
-- `RSVP` - Guest registration form
-- `DressCode` - Attire guidelines
-- `Contact` - Couple contact information
+- All UI text is Russian; keep new copy in Russian and match the tone of existing sections.
+- Static images live in `public/photos/` (referenced as `/photos/N.jpg`) and SVGs in `public/`; component-local graphics go in `src/assets/`.
 
-### Form Handling
+### Component Patterns
 
-The RSVP form uses inline event handlers with `e.preventDefault()` to handle submissions client-side:
+- Each section component imports its own CSS file at the top (`import './Component.css'`).
+- Form fields use HTML5 validation attributes (`required`, `type="tel"`) with inline handlers; RSVP submission is intentionally client-side only.
+- Section headers follow an "eyebrow label + h2 (+ lead paragraph)" pattern used across Timeline, Details, DressCode, etc.
 
-```jsx
-<form onSubmit={(e) => e.preventDefault()} className="rsvp-form">
-  {/* Form fields */}
-</form>
-```
+### Reference Documents in Repo Root
 
-### CSS Organization
+- `COPY-PLAN.md` — design tokens and layout spec extracted from the original site; consult before restyling anything.
+- `wedding-page-analysis.md` — full content inventory of the source site (timeline events, schedule, dress-code palette, RSVP fields).
+- `wedding-README.md` — Russian-language overview with couple contacts and venue details.
 
-- Global styles in `index.css` and `App.css`
-- Component-specific styles in `<ComponentName>.css` files
-- Separate medieval-themed styles in `medieval-styles.css`
+### Key Facts
 
-### State Management
-
-Simple React `useState` for local component state:
-- Countdown timer in `App.jsx` uses `useEffect` with `setInterval`
-- Form state is handled via controlled inputs where needed
-
-### Deployment Configuration
-
-The project uses Nginx as a static file server with custom configuration in `nginx.conf`. Docker Compose orchestrates the build and deployment process.
-
-## Notes for Future Development
-
-- The current `App.jsx` has most components commented out
-- Components follow a consistent JSX structure with CSS imports
-- Form fields use appropriate HTML5 validation attributes (`required`, `type="tel"`, etc.)
-- Privacy notice is included on RSVP form ("Ответ увидят только Алексей и Анна")
+- Wedding: July 31, 2027 (Saturday), 16:00, ресторан «Тулинов Дом», Рамонь, Советская улица, 1.
+- Contacts: Анна +7 980 538-92-98; Алексей +7 910 285-78-95.

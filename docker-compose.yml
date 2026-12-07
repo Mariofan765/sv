@@ -2,7 +2,34 @@ services:
   web:
     build: .
     ports:
-      - "80:80"
-    # Volume для production-сборки НЕ НУЖЕН, так как статика уже внутри образа
-    # volumes:
-    #   - ./site:/usr/share/nginx/html
+      - "80:3000"
+    environment:
+      PGHOST: db
+      PGPORT: "5432"
+      PGDATABASE: wedding
+      PGUSER: wedding
+      PGPASSWORD: wedding_pass
+      # Пароль админки /admin (по умолчанию wedding2027) — смените перед деплоем!
+      ADMIN_PASSWORD: wedding2027
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: wedding
+      POSTGRES_USER: wedding
+      POSTGRES_PASSWORD: wedding_pass
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U wedding -d wedding"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  pgdata:
