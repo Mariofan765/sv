@@ -1,12 +1,13 @@
 import { useState, useEffect } from 'react';
+import './index.css';
 import './App.css';
 import Navbar from './components/Navbar';
 import HeroCard from './components/HeroCard';
 import Intro from './components/Intro';
 import Timeline from './components/Timeline';
 import Details from './components/Details';
-import Gift from './components/Gift';
 import DressCode from './components/DressCode';
+import Gift from './components/Gift';
 import RSVP from './components/RSVP';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
@@ -39,15 +40,17 @@ function App() {
   return (
     <div className="app">
       <Navbar />
-      <HeroCard />
-      <Intro />
-      <Timeline />
-      <Details countdownDays={countdown.days} countdownHours={countdown.hours} countdownMinutes={countdown.minutes} countdownSeconds={countdown.seconds} />
-      <Gift />
-      <DressCode />
-      <RSVP />
-      <Contact />
-      <Footer />
+      <main className="paper-main">
+        <HeroCard />
+        <Intro />
+        <Timeline />
+        <Details countdown={countdown} />
+        <DressCode />
+        <Gift />
+        <RSVP />
+        <Contact />
+        <Footer />
+      </main>
     </div>
   );
 }

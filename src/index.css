@@ -1,16 +1,21 @@
-/* Подключаем средневековые стили */
-@import url('./medieval-styles.css');
+/* ========================================
+   Дизайн-токены оригинала (сняты с живого сайта)
+   ======================================== */
 
-/* Основные переменные для всего приложения */
 :root {
-  --primary-color: var(--medieval-brown);
-  --secondary-color: var(--medieval-gold);
-  --accent-color: var(--medieval-red);
-  --background-color: var(--medieval-cream);
-  --text-color: var(--medieval-black);
+  --paper: #f1e5cd;
+  --ivory: #e9ddc5;
+  --gold: #9f8051;
+  --sage: #66705a;
+  --sage-dark: #3f4e3c;
+  --ink: #34372e;
+  --muted: #756d5e;
+  --line: rgba(107, 89, 59, 0.24);
+  --cream-card: #eadcc2;
+  --font-serif: Georgia, "Times New Roman", serif;
+  --font-sans: Arial, Helvetica, sans-serif;
 }
 
-/* Глобальные стили для всего приложения */
 * {
   margin: 0;
   padding: 0;
@@ -22,218 +27,30 @@ html {
 }
 
 body {
-  font-family: var(--font-body);
-  background: var(--medieval-cream);
-  color: var(--medieval-black);
-  line-height: 1.8;
-  overflow-x: hidden;
+  font-family: var(--font-serif);
+  color: var(--ink);
+  line-height: 1.625;
+  min-height: 100vh;
+  background-color: #252f28;
+  background-image: radial-gradient(circle at 50% 22%, #52604d 0%, #354234 52%, #252f28 100%);
+  background-attachment: fixed;
 }
 
-/* Убираем стандартные стили ссылок */
 a {
-  text-decoration: none;
   color: inherit;
-  transition: all 0.3s ease;
+  text-decoration: none;
 }
 
-/* Медиевальные декоративные элементы */
-.decorative-star {
-  display: inline-block;
-  font-size: 1.5rem;
-  color: var(--medieval-gold);
-  animation: gold-shimmer 3s infinite linear;
+img {
+  display: block;
+  max-width: 100%;
 }
 
-.decorative-diamond {
-  display: inline-block;
-  font-size: 1.2rem;
-  color: var(--medieval-red);
-}
-
-/* Анимации для всего приложения */
-@keyframes gold-shimmer {
-  0%, 100% { 
-    opacity: 0.3;
-    transform: scale(1);
-  }
-  50% { 
-    opacity: 1;
-    transform: scale(1.2);
-  }
-}
-
-@keyframes float {
-  0%, 100% { 
-    transform: translateY(0px);
-  }
-  50% { 
-    transform: translateY(-10px);
-  }
-}
-
-@keyframes fade-in-up {
-  from { 
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  to { 
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* Классы для анимации элементов */
-.gold-shimmer {
-  animation: gold-shimmer 3s infinite linear;
-}
-
-.float-animation {
-  animation: float 4s ease-in-out infinite;
-}
-
-.fade-in-up {
-  animation: fade-in-up 1s ease-out forwards;
-}
-
-/* Медиевальные рамки для секций */
-.medieval-section-frame {
-  position: relative;
-  padding: 40px;
-  border: 3px solid var(--medieval-gold);
-  background: linear-gradient(135deg, var(--medieval-cream) 50%, var(--medieval-cream-dark) 50%);
-  box-shadow: 
-    0 0 0 4px var(--medieval-gold-dark),
-    0 10px 40px rgba(0, 0, 0, 0.15);
-}
-
-.medieval-section-frame::before {
-  content: '';
-  position: absolute;
-  top: -3px;
-  left: -3px;
-  right: -3px;
-  bottom: -3px;
-  border: 2px solid var(--medieval-red);
-  z-index: -1;
-  opacity: 0.5;
-}
-
-.medieval-section-frame::after {
-  content: '';
-  position: absolute;
-  top: 8px;
-  left: 8px;
-  right: 8px;
-  bottom: 8px;
-  border: 1px solid var(--medieval-gold);
-  z-index: -1;
-}
-
-/* Медиевальные кнопки */
-.medieval-btn {
-  position: relative;
-  padding: 15px 40px;
-  font-family: var(--font-medieval);
-  font-size: 1.2rem;
-  font-weight: bold;
-  color: var(--medieval-gold);
-  background: var(--medieval-brown);
-  border: 3px solid var(--medieval-gold);
-  cursor: pointer;
-  transition: all 0.4s ease;
-  text-transform: uppercase;
-  letter-spacing: 2px;
-  box-shadow: 
-    0 4px 0 var(--medieval-brown-dark),
-    0 10px 20px rgba(0, 0, 0, 0.3);
-}
-
-.medieval-btn::before {
-  content: '';
-  position: absolute;
-  top: -5px;
-  left: -5px;
-  right: -5px;
-  bottom: -5px;
-  border: 2px solid var(--medieval-gold);
-  z-index: -1;
-  opacity: 0;
-  transition: opacity 0.3s ease;
-}
-
-.medieval-btn:hover {
-  transform: translateY(-3px);
-  box-shadow: 
-    0 7px 0 var(--medieval-brown-dark),
-    0 15px 30px rgba(0, 0, 0, 0.4);
-}
-
-.medieval-btn:hover::before {
-  opacity: 1;
-}
-
-.medieval-btn:active {
-  transform: translateY(2px);
-  box-shadow: 
-    0 2px 0 var(--medieval-brown-dark),
-    0 5px 10px rgba(0, 0, 0, 0.3);
-}
-
-/* Типографика */
-h1, h2, h3, h4 {
-  font-family: var(--font-medieval);
-  color: var(--medieval-brown);
-  text-shadow: 1px 1px 2px rgba(185, 164, 92, 0.3);
-}
-
-h1 {
-  font-size: 3.5rem;
-  margin-bottom: 30px;
-  position: relative;
-  display: inline-block;
-}
-
-h1::after {
-  content: '✦';
-  position: absolute;
-  top: -20px;
-  right: -30px;
-  font-size: 2rem;
-  color: var(--medieval-gold);
-  animation: gold-shimmer 3s infinite linear;
-}
-
-h2 {
-  font-size: 2.5rem;
-  margin-bottom: 25px;
-  position: relative;
-  display: inline-block;
-}
-
-h2::before {
-  content: '♦';
-  position: absolute;
-  left: -40px;
-  top: 50%;
-  transform: translateY(-50%);
-  font-size: 1.5rem;
-  color: var(--medieval-red);
-}
-
-h2::after {
-  content: '♦';
-  position: absolute;
-  right: -40px;
-  top: 50%;
-  transform: translateY(-50%);
-  font-size: 1.5rem;
-  color: var(--medieval-red);
-}
-
-h3 {
-  font-size: 1.8rem;
-  margin-bottom: 15px;
-  color: var(--medieval-purple);
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
 }
 
 /* Скроллбар */
@@ -242,26 +59,170 @@ h3 {
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--medieval-cream);
-  border: 2px solid var(--medieval-brown);
+  background: #354234;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--medieval-gold);
-  border: 2px solid var(--medieval-cream);
+  background: var(--gold);
+  border-radius: 6px;
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: var(--medieval-red);
+/* ========================================
+   Каркас: центральная «бумага»
+   ======================================== */
+
+.app {
+  min-height: 100vh;
 }
 
-/* Адаптивность */
+.paper-main {
+  max-width: 1240px;
+  margin: 22px auto 46px;
+  background-color: #eee2c9;
+  box-shadow:
+    0 0 0 1px rgba(58, 46, 31, 0.34),
+    0 8px 18px rgba(14, 21, 15, 0.34),
+    0 38px 120px rgba(10, 18, 12, 0.5);
+}
+
+/* ========================================
+   Типографика
+   ======================================== */
+
+h1 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  color: #3f493b;
+  letter-spacing: -0.04em;
+  line-height: 0.76;
+}
+
+h2 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  color: #3d4939;
+  line-height: 1.1;
+}
+
+h3 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  color: #3f493b;
+}
+
+/* Мелкая надпись-лейбл над заголовками секций */
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+/* Ведущий абзац секции */
+.lead {
+  font-size: clamp(1rem, 1.35vw, 1.32rem);
+  color: #626356;
+  line-height: 1.7;
+}
+
+.lead.compact {
+  max-width: 640px;
+}
+
+/* Декоративный разделитель */
+.section-ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  color: var(--gold);
+  font-size: 1.4rem;
+}
+
+.section-ornament::before,
+.section-ornament::after {
+  content: "";
+  height: 1px;
+  width: min(160px, 30%);
+  background: var(--line);
+}
+
+/* ========================================
+   Кнопки (оригинал: почти квадратные)
+   ======================================== */
+
+.btn {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: #fffdf6;
+  background-color: var(--sage-dark);
+  border: 1px solid var(--sage-dark);
+  border-radius: 1px;
+  padding: 14px 28px;
+  cursor: pointer;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.btn:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: var(--sage-dark);
+}
+
+/* Ссылка подчёркнутая (map link) */
+.text-link {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #fffdf6;
+  background-color: transparent;
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 4px;
+}
+
+/* Круглые иконки-«печати» */
+.icon-seal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background-color: #f7f1e6;
+  color: var(--sage-dark);
+}
+
+.icon-seal.large {
+  width: 64px;
+  height: 64px;
+}
+
+/* Скролл-подсказка в hero */
+.scroll-note {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #7e786c;
+}
+
+/* Адаптив заголовков */
 @media (max-width: 768px) {
-  h1 { font-size: 2.5rem; }
-  h2 { font-size: 2rem; }
-  
-  .medieval-btn {
-    padding: 12px 30px;
-    font-size: 1rem;
+  h1 {
+    font-size: clamp(3rem, 14vw, 4.5rem);
+  }
+
+  h2 {
+    font-size: clamp(1.9rem, 8vw, 2.6rem);
   }
 }

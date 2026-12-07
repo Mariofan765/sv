@@ -1,32 +1,28 @@
-import './Contact.css';
+import '../App.css';
 
-const Contact = () => {
+const contacts = [
+  { role: 'Анна, невеста', phone: '+7 980 538-92-98', href: 'tel:+79805389298' },
+  { role: 'Алексей, жених', phone: '+7 910 285-78-95', href: 'tel:+79102857895' },
+];
+
+function Contact() {
   return (
-    <section className="contact-section">
-      <div className="contact-intro">
-        <p>Остались вопросы?</p>
-        <h2>Мы на связи</h2>
-      </div>
-
-      <div className="contact-cards">
-        <a href="tel:+79805389298" className="contact-card">
-          <img src="/placeholder10.jpg" alt="Анна, невеста" />
-          <div className="contact-info">
-            <h3>Анна, невеста</h3>
-            <p>+7 980 538-92-98</p>
-          </div>
-        </a>
-
-        <a href="tel:+79102857895" className="contact-card">
-          <img src="/placeholder11.jpg" alt="Алексей, жених" />
-          <div className="contact-info">
-            <h3>Алексей, жених</h3>
-            <p>+7 910 285-78-95</p>
-          </div>
-        </a>
+    <section className="section contacts-section">
+      <p className="eyebrow">Остались вопросы?</p>
+      <h2>Мы на связи</h2>
+      <div className="contacts">
+        {contacts.map((contact) => (
+          <a key={contact.href} href={contact.href}>
+            <span className="icon-seal" aria-hidden="true">✆</span>
+            <span>
+              <small>{contact.role}</small>
+              {contact.phone}
+            </span>
+          </a>
+        ))}
       </div>
     </section>
   );
-};
+}
 
 export default Contact;

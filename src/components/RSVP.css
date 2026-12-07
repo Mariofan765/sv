@@ -1,11 +1,27 @@
 .rsvp-section {
   background-color: var(--block-color);
   width: 90%;
+  background-image: var(--texture-paper);
 }
 
 .rsvp-intro {
   text-align: center;
   margin-bottom: 60px;
+}
+
+.rsvp-intro p:first-child::first-letter {
+  font-family: var(--font-medieval);
+  font-size: 3.5rem;
+  color: var(--medieval-gold);
+  float: left;
+  line-height: 1;
+  margin-right: 10px;
+  text-shadow: 2px 2px 4px rgba(185, 164, 92, 0.3);
+}
+
+.rsvp-intro h2::before,
+.rsvp-intro h2::after {
+  content: none;
 }
 
 .rsvp-intro p:first-child {
@@ -67,7 +83,6 @@
   border: 2px solid #e0d8d0;
   border-radius: 10px;
   font-size: 1rem;
-  transition: border-color 0.3s ease;
   background-color: #fafafa;
 }
 
@@ -112,7 +127,6 @@
   border: 2px solid #e0d8d0;
   border-radius: 10px;
   cursor: pointer;
-  transition: all 0.3s ease;
 }
 
 .radio-option:hover {
@@ -142,7 +156,6 @@
   font-size: 1.2rem;
   font-weight: bold;
   cursor: pointer;
-  transition: all 0.3s ease;
   margin-top: 20px;
 }
 

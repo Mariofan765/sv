@@ -1,22 +1,20 @@
-import './Intro.css';
+import '../App.css';
 
 function Intro() {
-    return (
-        <section className="intro-section medieval-intro-section">
-            <div className="medieval-frame intro-content">
-                <span className="decorative-element gold-shimmer">✦</span>
-                <span className="intro-title">Дорогие родные и друзья!</span>
-                <span className="intro-subtitle">Совсем скоро наступит день, который мы хотим разделить с самыми близкими. Будем счастливы видеть вас рядом и вместе открыть новую главу нашей истории.</span>
-                <div className="divider divider-medieval"></div>
-                <div className="cta-box medieval-cta-box">
-                    <span className="cta-heading">Мы очень рады видеть каждого из вас!</span>
-                    <span className="cta-text">Вы — важная часть нашей жизни, и нам особенно ценно, что в этот день вы будете рядом. Спасибо, что разделите с нами улыбки, волнение и начало нашей семейной истории.</span>
-                </div>
-                <div className="divider divider-medieval"></div>
-                <span className="intro-signature">С любовью, Алексей и Анна</span>
-            </div>
-        </section>
-    )
+  return (
+    <section className="section invitation-note">
+      <div className="section-ornament">✦</div>
+      <h2 className="personal-greeting">Дорогие родные и друзья!</h2>
+      <p className="lead compact" style={{ margin: '0 auto' }}>
+        Совсем скоро наступит день, который мы хотим разделить с самыми близкими. Будем счастливы видеть вас рядом и вместе открыть новую главу нашей истории.
+      </p>
+      <div className="warm-message">
+        <strong>Мы очень рады видеть каждого из вас!</strong>{' '}
+        Вы — важная часть нашей жизни, и нам особенно ценно, что в этот день вы будете рядом. Спасибо, что разделите с нами улыбки, волнение и начало нашей семейной истории.
+      </div>
+      <p className="signature">С любовью, Алексей и Анна</p>
+    </section>
+  );
 }
 
-export default Intro
+export default Intro;

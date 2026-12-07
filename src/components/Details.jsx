@@ -1,156 +1,155 @@
-import './Details.css';
+import '../App.css';
 
-const Details = ({ countdownDays, countdownHours, countdownMinutes, countdownSeconds }) => {
-  const weddingDate = new Date('2027-07-31T16:00:00');
-  
-  const calendarData = {
-    month: 'Июль',
-    year: '2027',
-    daysInMonth: 31,
-    startDay: 1, // Понедельник
-  };
+const weekdays = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'];
+
+function Details({ countdown }) {
+  // Июль 2027: 1 июля — четверг (startDay = 4, т.к. Пн=1)
+  const startOffset = 3; // пустых ячеек до 1 числа
+  const daysInMonth = 31;
 
   const schedule = [
-    { time: '13:30', title: 'Сбор у автобуса', location: 'Памятник Славы', description: 'Отправление в 14:00' },
-    { time: '15:30', title: 'Сбор гостей', location: 'Ресторан «Тулинов Дом»', description: 'Знакомимся, обнимаемся и готовимся к церемонии' },
-    { time: '16:00', title: 'Начало церемонии', location: 'Ресторан «Тулинов Дом»', description: 'Самый важный момент этого дня' },
+    { time: '13:30', title: 'Сбор у автобуса', text: 'Памятник Славы. Отправление в 14:00' },
+    { time: '15:30', title: 'Сбор гостей', text: 'Знакомимся, обнимаемся и готовимся к церемонии' },
+    { time: '16:00', title: 'Начало церемонии', text: 'Самый важный момент этого дня' },
   ];
 
   return (
-    <section id="details" className="details-section medieval-details-section">
-      <div className="medieval-frame details-intro">
-        <p>Когда и где</p>
-        <h2>Детали нашего дня</h2>
+    <section id="details" className="section details-section">
+      <p className="eyebrow">Когда и где</p>
+      <h2>Детали нашего дня</h2>
+
+      <div className="wedding-date-panel">
+        <div className="wedding-calendar" aria-label="Календарь на июль 2027 года">
+          <div className="calendar-heading">
+            <span>Июль</span>
+            <strong>2027</strong>
+          </div>
+          <div className="calendar-grid calendar-weekdays" aria-hidden="true">
+            {weekdays.map((day) => (
+              <span key={day}>{day}</span>
+            ))}
+          </div>
+          <div className="calendar-grid calendar-days">
+            {Array.from({ length: startOffset }).map((_, index) => (
+              <span className="empty-day" key={`empty-${index}`}></span>
+            ))}
+            {Array.from({ length: daysInMonth }).map((_, index) => {
+              const day = index + 1;
+              const isWeddingDay = day === 31;
+              return (
+                <span key={day} className={isWeddingDay ? 'wedding-day' : ''}>
+                  {day}
+                </span>
+              );
+            })}
+          </div>
+        </div>
+
+        <div className="countdown-wrap">
+          <p>До нашей свадьбы осталось</p>
+          <div className="countdown" aria-label="Обратный отсчёт до свадьбы">
+            <div className="countdown-item">
+              <strong>{countdown.days}</strong>
+              <span>дней</span>
+            </div>
+            <span className="countdown-separator">·</span>
+            <div className="countdown-item">
+              <strong>{countdown.hours}</strong>
+              <span>часов</span>
+            </div>
+            <span className="countdown-separator">·</span>
+            <div className="countdown-item">
+              <strong>{countdown.minutes}</strong>
+              <span>минут</span>
+            </div>
+            <span className="countdown-separator">·</span>
+            <div className="countdown-item">
+              <strong>{countdown.seconds}</strong>
+              <span>секунд</span>
+            </div>
+          </div>
+          <p className="wedding-date-note">31 июля 2027 · суббота · 16:00</p>
+        </div>
       </div>
 
-      <div className="medieval-frame calendar-container">
-        <div className="calendar-header">
-          <span>{calendarData.month}</span>
-          <strong>{calendarData.year}</strong>
-        </div>
-        <div className="calendar-days">
-          {['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'].map((day, index) => (
-            <span key={index}>{day}</span>
-          ))}
-        </div>
-        <div className="calendar-grid">
-          {Array.from({ length: calendarData.startDay - 1 }).map((_, index) => (
-            <span key={`empty-${index}`} />
-          ))}
-          {Array.from({ length: calendarData.daysInMonth }).map((_, index) => {
-            const day = index + 1;
-            const isWeddingDay = day === 31;
-            return (
-              <span key={day} className={isWeddingDay ? 'wedding-day' : ''}>
-                {isWeddingDay && '♥'}{day}
-              </span>
-            );
-          })}
-        </div>
-      </div>
-
-      <div className="medieval-frame countdown-container">
-        <p>До нашей свадьбы осталось</p>
-        <h3>Обратный отсчёт до свадьбы</h3>
-        <div className="countdown">
-          <div className="countdown-item">
-            <strong>{countdownDays}</strong>
-            <span>дней</span>
-          </div>
-          <div className="countdown-separator">·</div>
-          <div className="countdown-item">
-            <strong>{countdownHours}</strong>
-            <span>часов</span>
-          </div>
-          <div className="countdown-separator">·</div>
-          <div className="countdown-item">
-            <strong>{countdownMinutes}</strong>
-            <span>минут</span>
-          </div>
-          <div className="countdown-separator">·</div>
-          <div className="countdown-item">
-            <strong>{countdownSeconds}</strong>
-            <span>секунд</span>
-          </div>
-        </div>
-        <p>{weddingDate.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' })} · {weddingDate.toLocaleDateString('ru-RU', { weekday: 'long' })} · 16:00</p>
-      </div>
-
-      <div className="calendar-buttons">
-        <a 
-          href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Свадьба%20Алексеея%20и%20Анны&dates=20270731T123000Z%2F20270731T200000Z&details=Сбор%20гостей%20в%2015%3A30.%20Начало%20церемонии%20в%2016%3A00.%20Обратный%20автобус%20отправляется%20в%2023%3A00%20до%20Памятника%20Славы.&location=Ресторан%20«Тулинов%20Дом»%2C%20Рамонь%2C%20Советская%20улица%2C%201"
+      <div className="calendar-buttons" aria-label="Добавить свадьбу в календарь">
+        <a
+          className="btn"
+          href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Свадьба Алексея и Анны&dates=20270731T123000Z/20270731T200000Z&details=Сбор гостей в 15:30. Начало церемонии в 16:00.&location=Ресторан «Тулинов Дом», Рамонь, Советская улица, 1"
           target="_blank"
           rel="noopener noreferrer"
-          className="calendar-btn google medieval-btn"
         >
           Google Calendar
         </a>
-        <a href="/api/calendar" className="calendar-btn other">
+        <a className="btn btn-outline" href="/api/calendar">
           Apple / другой календарь
         </a>
-        <p>Выберите подходящий календарь и подтвердите сохранение события.</p>
       </div>
+      <p className="calendar-hint">Выберите подходящий календарь и подтвердите сохранение события.</p>
 
-      <div className="schedule-section">
+      <div className="timeline">
         {schedule.map((event, index) => (
-          <article key={index} className="schedule-item medieval-schedule-item">
-            <img src={`/placeholder${index + 4}.jpg`} alt={event.title} />
-            <div className="schedule-content">
-              <time>{event.time}</time>
-              <h3>{event.title}</h3>
-              {index === 0 && <p>{event.location}</p>}
-              <p>{event.description}</p>
-            </div>
+          <article key={index}>
+            <span className="icon-seal" aria-hidden="true">✦</span>
+            <p className="time">{event.time}</p>
+            <h3>{event.title}</h3>
+            <p>{event.text}</p>
           </article>
         ))}
       </div>
 
-      <div className="medieval-frame venue-section">
-        <p>Место проведения</p>
+      <div className="venue-card">
+        <div className="venue-kicker">❧ Место проведения</div>
         <h3>Ресторан «Тулинов Дом»</h3>
         <p>Рамонь, Советская улица, 1</p>
-        <a 
-          href="https://yandex.ru/maps/?text=Ресторан%20Тулинов%20Дом%2C%20Рамонь%2C%20Советская%20улица%2C%201"
+        <a
+          className="text-link"
+          href="https://yandex.ru/maps/?text=Ресторан Тулинов Дом, Рамонь, Советская улица, 1"
           target="_blank"
           rel="noopener noreferrer"
-          className="map-link medieval-btn"
         >
           Открыть на карте →
         </a>
       </div>
 
-      <div className="return-bus-section">
-        <h3>Автобус отправится в 23:00</h3>
-        <p>От ресторана «Тулинов Дом» до Памятника Славы в Воронеже.</p>
-        
-        <div className="map-links">
-          <a href="https://yandex.ru/maps/?text=Ресторан%20Тулинов%20Дом%2C%20Рамонь%2C%20Советская%20улица%2C%201" target="_blank" rel="noopener noreferrer">
-            Ресторан на карте
-          </a>
-          <a href="https://yandex.ru/maps/?text=Памятник%20Славы%2C%20Воронеж" target="_blank" rel="noopener noreferrer">
-            Памятник Славы
-          </a>
-          <a href="https://yandex.ru/maps/?rtext=Рамонь%2C%20Советская%20улица%2C%201~Воронеж%2C%20Памятник%20Славы&rtt=auto" target="_blank" rel="noopener noreferrer">
-            Построить маршрут
-          </a>
+      <div className="return-transfer-card">
+        <div className="transfer-copy">
+          <p className="eyebrow">Обратный трансфер</p>
+          <h3>Автобус отправится в 23:00</h3>
+          <p>От ресторана «Тулинов Дом» до Памятника Славы в Воронеже.</p>
+          <div className="map-links">
+            <a className="btn" href="https://yandex.ru/maps/?text=Ресторан Тулинов Дом, Рамонь, Советская улица, 1" target="_blank" rel="noopener noreferrer">
+              Ресторан на карте
+            </a>
+            <a className="btn btn-outline" href="https://yandex.ru/maps/?text=Памятник Славы, Воронеж" target="_blank" rel="noopener noreferrer">
+              Памятник Славы
+            </a>
+            <a className="btn btn-outline" href="https://yandex.ru/maps/?rtext=Рамонь, Советская улица, 1~Воронеж, Памятник Славы&rtt=auto" target="_blank" rel="noopener noreferrer">
+              Построить маршрут
+            </a>
+          </div>
         </div>
 
-        <div className="route-map">
-          <div className="route-point">
-            <img src="/placeholder7.jpg" alt="Тулинов Дом" />
-            <span>23:00</span>
-            <strong>«Тулинов Дом»</strong>
+        <div className="route-map" aria-label="Схема маршрута обратного автобуса">
+          <div className="route-point route-start">
+            <span aria-hidden="true">⌂</span>
+            <div>
+              <b>23:00</b>
+              <small>«Тулинов Дом»</small>
+            </div>
           </div>
-          <img src="/placeholder8.jpg" alt="Маршрут" />
-          <div className="route-point">
-            <img src="/placeholder9.jpg" alt="Воронеж" />
-            <span>Воронеж</span>
-            <strong>Памятник Славы</strong>
+          <div className="route-line" aria-hidden="true"></div>
+          <div className="route-point route-end">
+            <span aria-hidden="true">★</span>
+            <div>
+              <b>Воронеж</b>
+              <small>Памятник Славы</small>
+            </div>
           </div>
         </div>
       </div>
     </section>
   );
-};
+}
 
 export default Details;

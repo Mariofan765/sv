@@ -1,31 +1,23 @@
-import './HeroCard.css';
+import '../App.css';
 
 function HeroCard() {
-    return (
-        <div className="hero-card medieval-hero-card">
-            <div className="hero-monogram">
-                <div className="medieval-monogram">
-                    <span className="monogram-letter">A</span>
-                    <span className="monogram-letter">&</span>
-                    <span className="monogram-letter">A</span>
-                </div>
-            </div>
-            <div className="hero-copy">
-                <p className="eyebrow gold-shimmer">✦ Приглашение на свадьбу ✦</p>
-                <h1 className="medieval-title">
-                    <span className="fade-in-up" style={{animationDelay: '0.1s'}}>Алексей</span>
-                    <i className="medieval-ampersand">&</i>
-                    <span className="fade-in-up" style={{animationDelay: '0.2s'}}>Анна</span>
-                </h1>
-                <div className="flourish flourish-medieval">❧</div>
-                <p className="hero-date fade-in-up" style={{animationDelay: '0.3s'}}>31 · 07 · 2027</p>
-                <p className="hero-day fade-in-up" style={{animationDelay: '0.4s'}}>Суббота</p>
-                <a className="button-primary medieval-btn gold-shimmer" href="#rsvp">
-                    Подтвердить присутствие
-                </a>
-            </div>
-        </div>
-    );
+  return (
+    <section id="top" className="hero">
+      <div className="hero-card">
+        <p className="eyebrow">Приглашение на свадьбу</p>
+        <h1>
+          <span>Алексей</span>
+          <i>&amp;</i>
+          <span>Анна</span>
+        </h1>
+        <div className="hero-flourish">❧</div>
+        <p className="hero-date">31 · 07 · 2027</p>
+        <p className="hero-day">Суббота</p>
+        <a className="btn" href="#rsvp">Подтвердить присутствие</a>
+      </div>
+      <p className="scroll-note">Листайте вниз</p>
+    </section>
+  );
 }
 
 export default HeroCard;
