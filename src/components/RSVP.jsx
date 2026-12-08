@@ -96,11 +96,13 @@ function RSVP() {
 
         <div className="field">
           <label htmlFor="guests">Количество гостей</label>
-          <select id="guests" name="guests">
-            {[1, 2, 3, 4, 5, 6].map((num) => (
-              <option key={num} value={num}>{num}</option>
-            ))}
-          </select>
+          <div className="select-wrap">
+            <select id="guests" name="guests">
+              {[1, 2, 3, 4, 5, 6].map((num) => (
+                <option key={num} value={num}>{num}</option>
+              ))}
+            </select>
+          </div>
         </div>
 
         <fieldset className="field full choice-group">
@@ -116,14 +118,13 @@ function RSVP() {
           <div className="choices">
             <label className="choice"><input type="radio" name="transport" value="bus" /> На свадебном автобусе</label>
             <label className="choice"><input type="radio" name="transport" value="own" /> Самостоятельно</label>
-            <label className="choice"><input type="radio" name="transport" value="undecided" defaultChecked /> Пока не решили</label>
           </div>
         </fieldset>
 
         <fieldset className="field full choice-group">
           <legend className="field-label">Как вы планируете добираться обратно? *</legend>
           <div className="choices">
-            <label className="choice"><input type="radio" name="return-transport" value="bus" /> На автобусе в 23:00 до Памятника Славы</label>
+            <label className="choice"><input type="radio" name="return-transport" value="bus" /> На автобусе до Памятника Славы</label>
             <label className="choice"><input type="radio" name="return-transport" value="own" defaultChecked /> Самостоятельно</label>
           </div>
         </fieldset>

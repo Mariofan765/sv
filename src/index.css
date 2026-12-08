@@ -183,7 +183,7 @@ h3 {
 /* Мелкая надпись-лейбл над заголовками секций */
 .eyebrow {
   font-family: var(--font-sans);
-  font-size: 11px;
+  font-size: 16px;
   letter-spacing: 0.28em;
   text-transform: uppercase;
   color: var(--gold);
@@ -191,7 +191,7 @@ h3 {
 
 /* Ведущий абзац секции */
 .lead {
-  font-size: clamp(1rem, 1.35vw, 1.32rem);
+  font-size: clamp(1.3rem, 1.6vw, 1.6rem);
   color: #626356;
   line-height: 1.7;
 }
@@ -227,7 +227,7 @@ h3 {
   position: relative;
   display: inline-block;
   font-family: var(--font-sans);
-  font-size: 12px;
+  font-size: 16px;
   letter-spacing: 0.13em;
   text-transform: uppercase;
   color: #f4e8cf;
@@ -257,7 +257,7 @@ h3 {
 .text-link {
   display: inline-block;
   font-family: var(--font-sans);
-  font-size: 12px;
+  font-size: 16px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: #fffdf6;
@@ -286,7 +286,7 @@ h3 {
 /* Скролл-подсказка в hero */
 .scroll-note {
   font-family: var(--font-sans);
-  font-size: 10px;
+  font-size: 16px;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: #7e786c;

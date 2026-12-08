@@ -1,5 +1,4 @@
 import { readFileSync } from 'node:fs'
-import { fileURLToPath } from 'node:url'
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 
@@ -14,7 +13,9 @@ export default defineConfig({
       '/admin': {
         target: 'http://localhost:5173',
         bypass(req, res) {
-          const adminPath = fileURLToPath(new URL('../public/admin', import.meta.url))
+          // import.meta.url здесь указывает на временный файл в node_modules/.vite-temp,
+          // поэтому резолвим путь от корня проекта через process.cwd()
+          const adminPath = `${process.cwd()}\\public\\admin`
           res.setHeader('Content-Type', 'text/html; charset=utf-8')
           res.end(readFileSync(adminPath))
         },

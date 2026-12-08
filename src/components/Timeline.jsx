@@ -8,9 +8,9 @@ const events = [
 ];
 
 const photos = [
-  { src: '/photos/1.jpg', alt: 'Алексей и Анна вместе' },
-  { src: '/photos/2.jpg', alt: 'Алексей и Анна на студийной фотосессии' },
-  { src: '/photos/3.jpg', alt: 'Портрет Алексея и Анны' },
+  { src: '/photos/photo_1.jpg', alt: 'Алексей и Анна вместе' },
+  { src: '/photos/photo_2.jpg', alt: 'Алексей и Анна на студийной фотосессии' },
+  { src: '/photos/photo_3.jpg', alt: 'Портрет Алексея и Анны' },
 ];
 
 function Timeline() {

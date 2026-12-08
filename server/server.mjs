@@ -167,6 +167,41 @@ async function handleAdminLogout(req, res) {
   res.end(JSON.stringify({ ok: true }));
 }
 
+// --- Файл события для календарей (Apple/Outlook и т.д.) ---
+
+function buildIcs() {
+  // 16:00 по Москве (UTC+3) = 13:00 UTC; событие длится 5 часов
+  const dtStart = '20270731T130000Z';
+  const dtEnd = '20270731T180000Z';
+  const lines = [
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    'PRODID:-//svadba-anny-i-alekseya.ru//Wedding Invitation//RU',
+    'CALSCALE:GREGORIAN',
+    'METHOD:PUBLISH',
+    'BEGIN:VEVENT',
+    `UID:wedding-20270731@svadba-anny-i-alekseya.ru`,
+    `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z')}`,
+    `DTSTART:${dtStart}`,
+    `DTEND:${dtEnd}`,
+    'SUMMARY:Свадьба Алексея и Анны',
+    'DESCRIPTION:Сбор гостей в 15:30. Начало церемонии в 16:10.',
+    'LOCATION:Ресторан «Тулинов Дом», Рамонь, Советская улица, 1',
+    'END:VEVENT',
+    'END:VCALENDAR',
+  ];
+  return lines.join('\r\n') + '\r\n';
+}
+
+function handleCalendar(req, res) {
+  res.writeHead(200, {
+    'Content-Type': 'text/calendar; charset=utf-8',
+    'Content-Disposition': 'attachment; filename="wedding.ics"',
+    'Cache-Control': 'no-store',
+  });
+  res.end(buildIcs());
+}
+
 // --- Раздача статики ---
 
 async function serveStatic(req, res, urlPath) {
@@ -230,6 +265,9 @@ const server = createServer(async (req, res) => {
     }
     return;
   }
+
+  // Файл .ics для добавления события в Apple/другой календарь
+  if (url.pathname === '/api/calendar') return handleCalendar(req, res);
 
   if (url.pathname.startsWith('/api/')) return sendJson(res, 404, { error: 'not found' });
 

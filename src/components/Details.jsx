@@ -10,7 +10,7 @@ function Details({ countdown }) {
   const schedule = [
     { time: '13:30', title: 'Сбор у автобуса', text: 'Памятник Славы. Отправление в 14:00' },
     { time: '15:30', title: 'Сбор гостей', text: 'Знакомимся, обнимаемся и готовимся к церемонии' },
-    { time: '16:00', title: 'Начало церемонии', text: 'Самый важный момент этого дня' },
+    { time: '16:10', title: 'Начало церемонии', text: 'Самый важный момент этого дня' },
   ];
 
   return (
@@ -68,14 +68,14 @@ function Details({ countdown }) {
               <span>секунд</span>
             </div>
           </div>
-          <p className="wedding-date-note">31 июля 2027 · суббота · 16:00</p>
+          <p className="wedding-date-note">31 июля 2027 · суббота · 16:10</p>
         </div>
       </div>
 
       <div className="calendar-buttons" aria-label="Добавить свадьбу в календарь">
         <a
           className="btn"
-          href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Свадьба Алексея и Анны&dates=20270731T123000Z/20270731T200000Z&details=Сбор гостей в 15:30. Начало церемонии в 16:00.&location=Ресторан «Тулинов Дом», Рамонь, Советская улица, 1"
+          href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Свадьба Алексея и Анны&dates=20270731T123000Z/20270731T200000Z&details=Сбор гостей в 15:30. Начало церемонии в 16:10.&location=Ресторан «Тулинов Дом», Рамонь, Советская улица, 1"
           target="_blank"
           rel="noopener noreferrer"
         >
@@ -115,7 +115,7 @@ function Details({ countdown }) {
       <div className="return-transfer-card">
         <div className="transfer-copy">
           <p className="eyebrow">Обратный трансфер</p>
-          <h3>Автобус отправится в 23:00</h3>
+          <h3>Автобус отправится в 23:30</h3>
           <p>От ресторана «Тулинов Дом» до Памятника Славы в Воронеже.</p>
           <div className="map-links">
             <a className="btn" href="https://yandex.ru/maps/?text=Ресторан Тулинов Дом, Рамонь, Советская улица, 1" target="_blank" rel="noopener noreferrer">
@@ -134,7 +134,7 @@ function Details({ countdown }) {
           <div className="route-point route-start">
             <span aria-hidden="true">⌂</span>
             <div>
-              <b>23:00</b>
+              <b>23:30</b>
               <small>«Тулинов Дом»</small>
             </div>
           </div>

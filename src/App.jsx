@@ -1,7 +1,6 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import './index.css';
 import './App.css';
-import Navbar from './components/Navbar';
 import HeroCard from './components/HeroCard';
 import Intro from './components/Intro';
 import Timeline from './components/Timeline';
@@ -12,11 +11,56 @@ import RSVP from './components/RSVP';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 
+// Порядок блоков для кнопок «дальше»: все секции, кроме анкеты (RSVP),
+// которая остаётся последней и без кнопки перехода.
+const SECTIONS = [HeroCard, Intro, Timeline, Details, DressCode, Gift, Contact];
+
+// Панель на весь экран: если контент не помещается — внутри появляется скролл,
+// а кнопка «Дальше» скрыта, пока пользователь не прокрутит контент до конца.
+function ScrollablePanel({ index, onRegister, children }) {
+  const contentRef = useRef(null);
+  const [atBottom, setAtBottom] = useState(false);
+
+  useEffect(() => {
+    const el = contentRef.current;
+    if (!el) return undefined;
+    // Панель «прокручиваемая», только если контент реально не помещается
+    const scrollable = el.scrollHeight > el.clientHeight + 4;
+    onRegister(index, scrollable);
+    setAtBottom(!scrollable || el.scrollTop + el.clientHeight >= el.scrollHeight - 4);
+
+    const handleScroll = () => {
+      if (el.scrollTop + el.clientHeight >= el.scrollHeight - 4) setAtBottom(true);
+    };
+    el.addEventListener('scroll', handleScroll, { passive: true });
+    return () => el.removeEventListener('scroll', handleScroll);
+  }, [index, onRegister]);
+
+  const goToNext = () => {
+    const panels = document.querySelectorAll('[data-site-section]');
+    panels[index + 1]?.scrollIntoView({ behavior: 'auto', block: 'start' });
+  };
+
+  return (
+    <div className="site-panel" data-site-section>
+      <div ref={contentRef} className={`panel-content${index === 0 ? ' panel-hero' : ''}`}>
+        {children}
+      </div>
+      {atBottom && (
+        <button type="button" className="btn next-btn" onClick={goToNext}>
+          Дальше ↓
+        </button>
+      )}
+    </div>
+  );
+}
+
 function App() {
+
   const [countdown, setCountdown] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
 
   useEffect(() => {
-    const weddingDate = new Date('2027-07-31T16:00:00').getTime();
+    const weddingDate = new Date('2027-07-31T16:10:00').getTime();
 
     const updateCountdown = () => {
       const now = new Date().getTime();
@@ -39,16 +83,13 @@ function App() {
 
   return (
     <div className="app">
-      <Navbar />
       <main className="paper-main">
-        <HeroCard />
-        <Intro />
-        <Timeline />
-        <Details countdown={countdown} />
-        <DressCode />
-        <Gift />
+        {SECTIONS.map((Section, index) => (
+          <ScrollablePanel key={Section.name} index={index}>
+            {Section === Details ? <Details countdown={countdown} /> : <Section />}
+          </ScrollablePanel>
+        ))}
         <RSVP />
-        <Contact />
         <Footer />
       </main>
     </div>

@@ -20,6 +20,101 @@
 }
 
 /* ========================================
+   Покблочная навигация: каждый блок — на весь экран,
+   общий скролл отключён, переход только кнопкой «Дальше»
+   ======================================== */
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+}
+
+#root {
+  height: 100vh;
+}
+
+.app {
+  height: 100vh;
+  /* Скролл полностью выключен: перемещение только по кнопке «Дальше» */
+  overflow: hidden;
+  scrollbar-width: none;
+}
+
+.app::-webkit-scrollbar {
+  display: none;
+}
+
+.site-panel {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+/* Кнопка перехода к следующему блоку */
+.next-btn {
+  margin: clamp(16px, 3vh, 40px) auto 0;
+  flex-shrink: 0;
+}
+
+/* Контент панели сжимается до высоты экрана; если не помещается — внутри появляется скролл */
+.panel-content {
+  width: 100%;
+  flex-shrink: 1;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.site-panel > .panel-content > .section,
+.site-panel > .panel-content > .hero {
+  min-height: 0 !important;
+}
+
+/* Компактные отступы секций внутри панелей, чтобы контент помещался в экран */
+.panel-content .section {
+  padding-top: clamp(24px, 4vh, 56px);
+  padding-bottom: clamp(12px, 2vh, 28px);
+}
+
+/* Фото ограничены по высоте, чтобы блок «Наша история» влезал в экран */
+.panel-content .photo-card img {
+  height: min(26vh, 300px);
+}
+
+/* Уменьшенные отступы крупных блоков внутри панелей */
+.panel-content .photo-album,
+.panel-content .wedding-date-panel {
+  margin-top: clamp(18px, 3vh, 40px);
+}
+
+/* Компактная обложка: карточка влезает в экран вместе с кнопкой «Дальше» */
+.panel-hero > .hero {
+  padding: 24px 18px;
+  gap: clamp(10px, 2vh, 26px);
+}
+
+.panel-hero .hero-card {
+  padding: clamp(30px, 5vh, 72px) clamp(24px, 5vw, 72px);
+}
+
+.panel-hero .hero-card h1 {
+  font-size: clamp(2.2rem, 6vw, 4rem);
+  margin: 18px 0 6px;
+}
+
+/* Подпись «Листайте вниз» скрыта: навигация теперь только по кнопке */
+.panel-hero .hero-day {
+  display: none;
+}
+
+
+
+/* ========================================
    Навигация (topbar)
    ======================================== */
 
@@ -70,7 +165,7 @@
 
 .nav-links a {
   font-family: var(--font-sans);
-  font-size: 13px;
+  font-size: 16px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: #3f493b;
@@ -97,7 +192,7 @@
   align-content: center;
   justify-items: center;
   gap: 26px;
-  padding: 130px 18px 40px;
+  padding: 40px 18px;
   /* Тёплое свечение свечи за карточкой */
   background-image: radial-gradient(circle at 50% 42%, rgba(217, 179, 106, 0.2), transparent 55%);
 }
@@ -164,7 +259,7 @@
 
 .hero-day {
   font-family: var(--font-sans);
-  font-size: 15px;
+  font-size: 16px;
   letter-spacing: 0.15em;
   text-transform: uppercase;
   color: var(--muted);
@@ -202,6 +297,11 @@
   margin: 22px 0 18px;
 }
 
+/* Дополнительный текст обращения крупнее базового .lead */
+.invitation-note p {
+  font-size: clamp(1.55rem, 2.4vw, 1.95rem);
+}
+
 .warm-message {
   position: relative;
   max-width: 640px;
@@ -221,7 +321,7 @@
   left: 50%;
   transform: translateX(-50%);
   color: var(--gold);
-  font-size: 0.8rem;
+  font-size: 1.15rem;
 }
 
 .warm-message::before {
@@ -252,7 +352,7 @@
 .love-story article time {
   display: block;
   font-family: var(--font-sans);
-  font-size: 12px;
+  font-size: 16px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--gold);
@@ -269,13 +369,13 @@
 }
 
 .love-story h3 {
-  font-size: 1.25rem;
+  font-size: 1.3rem;
   margin-bottom: 8px;
 }
 
 .love-story p {
   color: var(--muted);
-  font-size: 0.95rem;
+  font-size: 1.15rem;
 }
 
 /* Фото-альбом */
@@ -354,7 +454,7 @@
 
 .calendar-heading strong {
   font-family: var(--font-sans);
-  font-size: 14px;
+  font-size: 16px;
   color: var(--gold);
 }
 
@@ -367,7 +467,7 @@
 
 .calendar-weekdays span {
   font-family: var(--font-sans);
-  font-size: 9px;
+  font-size: 16px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: #938875;
@@ -379,7 +479,7 @@
   align-items: center;
   justify-content: center;
   aspect-ratio: 1;
-  font-size: 0.9rem;
+  font-size: 1.15rem;
   color: var(--ink);
 }
 
@@ -396,7 +496,7 @@
 
 .countdown-wrap > p:first-child {
   font-family: var(--font-sans);
-  font-size: 11px;
+  font-size: 16px;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--muted);
@@ -425,7 +525,7 @@
 
 .countdown-item span {
   font-family: var(--font-sans);
-  font-size: 10px;
+  font-size: 16px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--muted);
@@ -439,7 +539,7 @@
 .wedding-date-note {
   margin-top: 18px;
   font-family: var(--font-sans);
-  font-size: 12px;
+  font-size: 16px;
   letter-spacing: 0.08em;
   color: var(--muted);
 }
@@ -455,7 +555,7 @@
 .calendar-hint {
   margin-top: 14px;
   font-family: var(--font-sans);
-  font-size: 11px;
+  font-size: 16px;
   color: var(--muted);
 }
 
@@ -478,7 +578,7 @@
 
 .timeline .time {
   font-family: var(--font-sans);
-  font-size: 12px;
+  font-size: 16px;
   letter-spacing: 0.16em;
   color: var(--gold);
 }
@@ -489,7 +589,7 @@
 
 .timeline p {
   color: var(--muted);
-  font-size: 0.95rem;
+  font-size: 1.15rem;
 }
 
 /* Место проведения */
@@ -516,7 +616,7 @@
   align-items: center;
   gap: 8px;
   font-family: var(--font-sans);
-  font-size: 11px;
+  font-size: 16px;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--gold);
@@ -590,7 +690,7 @@
 .route-point b {
   display: block;
   font-family: var(--font-sans);
-  font-size: 13px;
+  font-size: 16px;
   letter-spacing: 0.08em;
 }
 
@@ -637,7 +737,7 @@
 
 .swatch-wrap small {
   font-family: var(--font-sans);
-  font-size: 10px;
+  font-size: 16px;
   letter-spacing: 0.06em;
   color: var(--muted);
 }
@@ -673,6 +773,17 @@
   color: #5f5d50;
 }
 
+/* Вариант без круглой печати: текст по центру и крупнее */
+.wish-card-centered {
+  padding-top: 56px;
+  text-align: center;
+}
+
+.wish-card-centered .wish-text {
+  font-size: clamp(1.3rem, 1.9vw, 1.55rem);
+  line-height: 1.7;
+}
+
 /* ========================================
    RSVP
    ======================================== */
@@ -688,7 +799,7 @@
   gap: 10px;
   margin-top: 22px;
   font-family: var(--font-sans);
-  font-size: 12px;
+  font-size: 16px;
   letter-spacing: 0.08em;
   color: var(--muted);
 }
@@ -736,7 +847,7 @@
 .field label,
 .field .field-label {
   font-family: var(--font-sans);
-  font-size: 11px;
+  font-size: 16px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--muted);
@@ -751,7 +862,7 @@
   background-color: transparent;
   border: none;
   border-bottom: 1px solid #bdb5a6;
-  font-size: 1rem;
+  font-size: 1.15rem;
   color: var(--ink);
   outline: none;
 }
@@ -762,9 +873,44 @@
   border-bottom-color: var(--sage-dark);
 }
 
+/* Кастомный выпадающий список «Количество гостей» в стиле сайта */
+.select-wrap {
+  position: relative;
+}
+
+.select-wrap::after {
+  content: "❧";
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  transform: translateY(-58%);
+  color: var(--gold);
+  font-size: 1.3rem;
+  pointer-events: none;
+}
+
+.select-wrap select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 40px;
+  cursor: pointer;
+  background-image: linear-gradient(90deg, transparent calc(100% - 36px), rgba(235, 222, 197, 0.6) calc(100% - 36px));
+}
+
+.select-wrap select:hover {
+  border-bottom-color: var(--gold);
+}
+
+/* Выпадающий список в тон «бумаге» (Chrome/Edge/Safari не поддерживают option-стили полностью) */
+.select-wrap select option {
+  background-color: #f1e5cd;
+  color: var(--ink);
+  font-family: var(--font-serif);
+}
+
 .field .hint {
   font-family: var(--font-sans);
-  font-size: 11px;
+  font-size: 16px;
   color: var(--muted);
 }
 
@@ -775,14 +921,14 @@
 
 .field .field-error {
   font-family: var(--font-sans);
-  font-size: 11px;
+  font-size: 16px;
   color: #8c2f26;
 }
 
 .form-message {
   grid-column: 1 / -1;
   font-family: var(--font-sans);
-  font-size: 13px;
+  font-size: 16px;
   padding: 12px 16px;
   border-radius: 2px;
 }
@@ -816,7 +962,7 @@
   align-items: center;
   gap: 12px;
   padding: 14px 16px;
-  font-size: 0.95rem;
+  font-size: 1.15rem;
   color: var(--ink);
   cursor: pointer;
   background-color: transparent;
@@ -886,7 +1032,7 @@
   grid-column: 1 / -1;
   text-align: center;
   font-family: var(--font-sans);
-  font-size: 11px;
+  font-size: 16px;
   color: var(--muted);
 }
 
@@ -923,7 +1069,7 @@
 
 .contacts small {
   font-family: var(--font-sans);
-  font-size: 10px;
+  font-size: 16px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--muted);
