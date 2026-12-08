@@ -178,7 +178,9 @@ async function serveStatic(req, res, urlPath) {
 
   try {
     const data = await readFile(filePath);
-    res.writeHead(200, { 'Content-Type': MIME[extname(filePath)] || 'application/octet-stream' });
+    // Extensionless-файл public/admin — это HTML админки (/admin)
+    const contentType = extname(filePath) ? MIME[extname(filePath)] : 'text/html; charset=utf-8';
+    res.writeHead(200, { 'Content-Type': contentType });
     res.end(data);
   } catch (err) {
     if (err.code !== 'ENOENT' && err.code !== 'EISDIR') throw err;

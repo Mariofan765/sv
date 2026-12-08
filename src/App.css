@@ -33,20 +33,33 @@
   align-items: center;
   justify-content: space-between;
   padding: 14px clamp(18px, 4vw, 48px);
-  background-color: rgba(232, 220, 194, 0.93);
+  background-color: rgba(236, 224, 197, 0.95);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   border-bottom: 1px solid rgba(108, 86, 54, 0.35);
   box-shadow:
-    0 8px 25px rgba(28, 35, 27, 0.22),
-    inset 0 0 28px rgba(128, 91, 45, 0.08);
+    0 8px 25px rgba(12, 8, 4, 0.4),
+    inset 0 -14px 24px rgba(201, 111, 46, 0.07);
+}
+
+/* Тонкая золотая линия-гравировка под навбаром */
+.topbar::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -3px;
+  height: 3px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='6' viewBox='0 0 28 6'%3E%3Cpath d='M0 3 L7 0.5 L14 3 L21 0.5 L28 3' fill='none' stroke='%23b08d4f' stroke-width='1' opacity='0.55'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  pointer-events: none;
 }
 
 .monogram-small {
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
   font-size: 20px;
   letter-spacing: 0.18em;
-  color: #3f493b;
+  color: #4a3b26;
 }
 
 .nav-links {
@@ -78,29 +91,56 @@
    ======================================== */
 
 .hero {
+  position: relative;
   min-height: 100vh;
   display: grid;
   align-content: center;
   justify-items: center;
   gap: 26px;
-  padding: 110px 18px 40px;
-  background-image: radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.22), transparent 50%);
+  padding: 130px 18px 40px;
+  /* Тёплое свечение свечи за карточкой */
+  background-image: radial-gradient(circle at 50% 42%, rgba(217, 179, 106, 0.2), transparent 55%);
 }
 
 .hero-card {
+  position: relative;
   width: min(860px, 92vw);
   padding: clamp(48px, 7vw, 96px) clamp(24px, 5vw, 72px);
   background-color: var(--cream-card);
   border: 1px solid rgba(116, 86, 45, 0.38);
   box-shadow:
-    0 24px 58px rgba(75, 55, 31, 0.22),
-    0 0 65px rgba(107, 72, 33, 0.11);
+    0 24px 58px rgba(40, 26, 12, 0.3),
+    0 0 90px rgba(201, 111, 46, 0.16);
   text-align: center;
 }
 
+/* Двойная золотая готическая рамка hero-карточки */
+.hero-card::before {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border: 1px solid rgba(176, 141, 79, 0.5);
+  pointer-events: none;
+}
+
+.hero-card::after {
+  content: "❦";
+  position: absolute;
+  top: -0.85em;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0 14px;
+  background-color: var(--cream-card);
+  color: var(--gold);
+  font-size: 1.3rem;
+  line-height: 1;
+}
+
 .hero-card h1 {
-  font-size: clamp(3.4rem, 9vw, 6.2rem);
-  margin: 26px 0 8px;
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 7vw, 4.8rem);
+  letter-spacing: 0.02em;
+  margin: 30px 0 8px;
 }
 
 .hero-card h1 span,
@@ -112,6 +152,7 @@
   font-style: normal;
   color: var(--gold);
   line-height: 0.9;
+  text-shadow: 0 0 26px rgba(201, 111, 46, 0.35);
 }
 
 .hero-date {
@@ -131,8 +172,25 @@
 }
 
 .hero-flourish {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
   color: var(--gold);
   font-size: 1.6rem;
+}
+
+/* Линии-разветвления вокруг флориша */
+.hero-flourish::before,
+.hero-flourish::after {
+  content: "";
+  height: 1px;
+  width: min(120px, 24vw);
+  background: linear-gradient(90deg, transparent, rgba(176, 141, 79, 0.6));
+}
+
+.hero-flourish::after {
+  background: linear-gradient(90deg, rgba(176, 141, 79, 0.6), transparent);
 }
 
 /* ========================================
@@ -145,13 +203,33 @@
 }
 
 .warm-message {
+  position: relative;
   max-width: 640px;
   margin: 34px auto 30px;
-  padding: 34px 48px 30px;
+  padding: 38px 48px 32px;
   background-color: rgba(235, 222, 197, 0.45);
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
   color: #5f5d50;
+}
+
+/* Засечки-«уголки» у обращения */
+.warm-message::before,
+.warm-message::after {
+  content: "✦";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--gold);
+  font-size: 0.8rem;
+}
+
+.warm-message::before {
+  top: -7px;
+}
+
+.warm-message::after {
+  bottom: -7px;
 }
 
 .signature {
@@ -208,18 +286,30 @@
   margin-top: 56px;
 }
 
+/* Фото как «минюм» в средневековой рукописи: золотая рамка + засечки */
 .photo-card {
+  position: relative;
   background-color: #f5efe4;
   padding: 12px;
   box-shadow:
-    0 18px 35px rgba(67, 57, 43, 0.17),
+    0 18px 35px rgba(40, 26, 12, 0.28),
     0 0 0 1px rgba(255, 255, 255, 0.8);
+}
+
+.photo-card::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 1px solid rgba(176, 141, 79, 0.55);
+  pointer-events: none;
 }
 
 .photo-card img {
   width: 100%;
   height: 320px;
   object-fit: cover;
+  /* Сепия-тонирование в духе «Golden Brown» */
+  filter: sepia(0.28) saturate(0.92) contrast(1.02);
 }
 
 /* ========================================
@@ -240,8 +330,18 @@
 }
 
 .wedding-calendar {
+  position: relative;
   border: 1px solid rgba(135, 112, 78, 0.33);
   padding: 24px 22px 23px;
+}
+
+/* Уголки календаря как у рукописной инициали */
+.wedding-calendar::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1px solid rgba(176, 141, 79, 0.3);
+  pointer-events: none;
 }
 
 .calendar-heading {
@@ -283,10 +383,15 @@
   color: var(--ink);
 }
 
+/* Свадебный день — как сургучная печать */
 .calendar-days .wedding-day {
+  position: relative;
   background-color: var(--sage-dark);
   color: #fffdf6;
   border-radius: 50%;
+  box-shadow:
+    inset 0 0 0 2px rgba(217, 179, 106, 0.4),
+    0 0 18px rgba(201, 111, 46, 0.35);
 }
 
 .countdown-wrap > p:first-child {
@@ -388,12 +493,22 @@
 }
 
 /* Место проведения */
+/* Карточки мест — как страницы с золотой каймой */
 .venue-card {
+  position: relative;
   max-width: 640px;
   margin: 72px auto 0;
   padding: 48px;
   background-color: rgba(237, 224, 199, 0.83);
   box-shadow: inset 0 0 54px rgba(119, 79, 36, 0.08);
+}
+
+.venue-card::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1px solid rgba(176, 141, 79, 0.4);
+  pointer-events: none;
 }
 
 .venue-kicker {
@@ -532,13 +647,22 @@
    ======================================== */
 
 .wish-card {
+  position: relative;
   max-width: 640px;
   margin: 0 auto;
   padding: 83px 67px 56px;
   background-color: rgba(238, 225, 200, 0.82);
   box-shadow:
-    0 18px 55px rgba(80, 58, 31, 0.15),
-    0 0 65px rgba(121, 79, 34, 0.1);
+    0 18px 55px rgba(40, 26, 12, 0.22),
+    0 0 65px rgba(201, 111, 46, 0.1);
+}
+
+.wish-card::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1px solid rgba(176, 141, 79, 0.4);
+  pointer-events: none;
 }
 
 .wish-card h2 {
@@ -576,18 +700,28 @@
   color: #3f493b;
 }
 
+/* Анкета как «лист присяги» на пергаменте */
 .rsvp-form {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 32px 24px;
   max-width: 760px;
   margin: 0 auto;
-  padding: 48px 38px 38px;
+  padding: 52px 38px 38px;
   background-color: rgba(239, 226, 201, 0.86);
   box-shadow:
-    0 18px 50px rgba(74, 55, 33, 0.13),
-    0 0 58px rgba(124, 81, 35, 0.09);
+    0 18px 50px rgba(40, 26, 12, 0.2),
+    0 0 58px rgba(201, 111, 46, 0.09);
   text-align: left;
+}
+
+.rsvp-form::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1px solid rgba(176, 141, 79, 0.45);
+  pointer-events: none;
 }
 
 .field {
@@ -692,7 +826,7 @@
 }
 
 .choice:hover {
-  border-color: var(--sage-dark);
+  border-color: var(--gold);
   background-color: rgba(233, 221, 197, 0.55);
 }
 
@@ -703,6 +837,7 @@
   pointer-events: none;
 }
 
+/* Индикатор — «сургучная печать» с ромбом внутри */
 .choice::before {
   content: "";
   flex-shrink: 0;
@@ -711,32 +846,33 @@
   border-radius: 50%;
   border: 1.5px solid #a99f8c;
   background:
-    radial-gradient(circle at center, var(--sage-dark) 0 42%, transparent 46%);
+    radial-gradient(circle at center, var(--ember) 0 34%, transparent 40%);
   background-size: 0 0;
   background-position: center;
   background-repeat: no-repeat;
-  transition: border-color 0.15s ease, background-size 0.15s ease;
+  transition: border-color 0.15s ease, background-size 0.2s ease, box-shadow 0.2s ease;
 }
 
 .choice:hover::before {
-  border-color: var(--sage-dark);
+  border-color: var(--gold);
 }
 
-/* Выбранный вариант: рамка и фон как у «печати» */
+/* Выбранный вариант: золотая кайма и тёплое тление */
 .choice:has(input:checked) {
-  border-color: var(--sage-dark);
-  background-color: rgba(63, 78, 60, 0.1);
-  box-shadow: inset 0 0 0 1px var(--sage-dark);
+  border-color: var(--gold);
+  background-color: rgba(201, 111, 46, 0.08);
+  box-shadow: inset 0 0 0 1px rgba(176, 141, 79, 0.55), 0 0 16px rgba(201, 111, 46, 0.12);
 }
 
 .choice:has(input:checked)::before {
-  border-color: var(--sage-dark);
+  border-color: var(--gold);
   background-size: 100% 100%;
+  box-shadow: 0 0 8px rgba(201, 111, 46, 0.45);
 }
 
 /* Фокус с клавиатуры */
 .choice:has(input:focus-visible) {
-  outline: 2px solid var(--gold);
+  outline: 2px solid var(--gold-bright);
   outline-offset: 2px;
 }
 
@@ -794,14 +930,31 @@
 }
 
 .site-footer {
+  position: relative;
   padding: 110px 20px 76px;
   border-top: 1px solid rgba(105, 78, 45, 0.22);
   text-align: center;
   color: #464a3e;
 }
 
+/* Золотая гравировка над футером */
+.site-footer::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(320px, 60%);
+  height: 14px;
+  background-color: #eee2c9;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='14' viewBox='0 0 220 14'%3E%3Cpath d='M0 7 H86 M134 7 H220' stroke='%23b08d4f' stroke-width='1' opacity='0.6'/%3E%3Cpath d='M110 1 L118 7 L110 13 L102 7 Z' fill='none' stroke='%23b08d4f' stroke-width='1' opacity='0.75'/%3E%3Ccircle cx='96' cy='7' r='1.6' fill='%23b08d4f' opacity='0.6'/%3E%3Ccircle cx='124' cy='7' r='1.6' fill='%23b08d4f' opacity='0.6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
 .footer-monogram {
-  font-size: 1.6rem;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
   letter-spacing: 0.2em;
   margin-bottom: 14px;
 }

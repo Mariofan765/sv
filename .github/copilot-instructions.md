@@ -47,15 +47,17 @@ docker compose build --no-cache # Rebuild with fresh dependencies
 
 ### Admin Panel (/admin)
 
-- `public/admin.html` is a standalone vanilla-JS admin page (login screen + editable table of all RSVP rows). It lives in `public/`, so it's served at `/admin.html` both by the Node server and by Vite dev.
+- The admin page is a standalone vanilla-JS file at `public/admin` (no extension), served as HTML at the clean URL `/admin`. The Node server treats any extensionless public file as `text/html`; in dev mode `vite.config.js` has a proxy rule that serves `public/admin` for `/admin`.
 - Auth: `POST /api/admin/login` with `{password}` sets an HttpOnly session cookie; password comes from `ADMIN_PASSWORD` env (default `wedding2027`). Admin API routes (`/api/admin/rsvp`, `/api/admin/rsvp/:id`) return 401 without a valid session. Sessions are in-memory — restarting the web container logs everyone out.
 - `vite.config.js` proxies `/api` to `http://localhost:3000` so the dev server can talk to the dockerized backend; run the Node server locally with `ADMIN_DISABLED=1 node server/server.mjs PGHOST=localhost` if you want password-free local development.
 
 ### Styling System (important)
 
-- Design tokens are CSS custom properties in `src/index.css` (`--paper`, `--ivory`, `--gold`, `--sage`, `--sage-dark`, `--ink`, `--muted`, `--line`, `--font-serif`, `--font-sans`). Use these variables rather than hardcoding colors.
-- The visual concept is a "paper sheet on dark green" layout: body has a fixed radial-gradient background; the main column looks like paper with layered box-shadows. Typography is Georgia serif for headings/body, Arial/sans uppercase for eyebrow labels and buttons — NOT medieval/gothic fonts.
-- `src/medieval-styles.css` belongs to an abandoned "medieval" theme (Cinzel font, gothic borders). Per `COPY-PLAN.md` it should not be used or extended; new styles follow the original site's palette in `index.css`/`App.css`.
+- Design tokens are CSS custom properties in `src/index.css` (`--paper`, `--ivory`, `--gold`, `--gold-bright`, `--ember`, `--sage`, `--sage-dark`, `--ink`, `--muted`, `--line`). Use these variables rather than hardcoding colors.
+- The visual concept is a "paper sheet on dark green" layout: body has a fixed radial-gradient background; the main column looks like paper with layered box-shadows, gold double borders and corner flourishes (four mirrored inline-SVG data URIs in `.paper-main::after`). Typography: Cormorant Garamond for serif text (`--font-serif`), Uncial Antiqua for gothic display accents on monograms/h1 (`--font-display`), Arial/sans uppercase for eyebrow labels and buttons. Both webfonts load from Google Fonts via `index.html`.
+- Medieval details added by request: gold frames on hero card / RSVP form / photo & venue cards, sepia filter on photos, "wax seal" styling for the wedding calendar day and radio choices, ember-glow hover states. Keep new sections consistent with these patterns.
+- `src/medieval-styles.css` belongs to an abandoned earlier "medieval" theme (Cinzel font). It is NOT imported anywhere — do not use or extend it; active styles live in `index.css`/`App.css`.
+
 
 ### Deployment
 
@@ -71,7 +73,7 @@ Dockerfile is a multi-stage build: Node builder produces the Vite bundle, then N
 ### Component Patterns
 
 - Each section component imports its own CSS file at the top (`import './Component.css'`).
-- Form fields use HTML5 validation attributes (`required`, `type="tel"`) with inline handlers; RSVP submission is intentionally client-side only.
+- RSVP form uses custom validation in `RSVP.jsx`: ФИО must be ≥3 words (regex `NAME_RE`), phone is normalized to `+7 XXX XXX-XX-XX` and must start with 9. It posts JSON to `/api/rsvp`; the server re-validates and returns 422 on invalid input. Use refs (not `e.currentTarget`) after any `await`.
 - Section headers follow an "eyebrow label + h2 (+ lead paragraph)" pattern used across Timeline, Details, DressCode, etc.
 
 ### Reference Documents in Repo Root
@@ -83,4 +85,4 @@ Dockerfile is a multi-stage build: Node builder produces the Vite bundle, then N
 ### Key Facts
 
 - Wedding: July 31, 2027 (Saturday), 16:00, ресторан «Тулинов Дом», Рамонь, Советская улица, 1.
-- Contacts: Анна +7 980 538-92-98; Алексей +7 910 285-78-95.
+- Contacts section shows a single card by request: Алла, организатор +7 960 123 71 05.
