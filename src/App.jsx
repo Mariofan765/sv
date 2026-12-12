@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect } from 'react';
 import './index.css';
 import './App.css';
 import HeroCard from './components/HeroCard';
@@ -8,49 +8,46 @@ import Details from './components/Details';
 import DressCode from './components/DressCode';
 import Gift from './components/Gift';
 import RSVP from './components/RSVP';
-import Contact from './components/Contact';
 import Footer from './components/Footer';
 
-// Порядок блоков для кнопок «дальше»: все секции, кроме анкеты (RSVP),
-// которая остаётся последней и без кнопки перехода.
-const SECTIONS = [HeroCard, Intro, Timeline, Details, DressCode, Gift, Contact];
+// Каждый блок — отдельная страница со своим URL (pathname).
+const PAGES = [
+  { path: '/', Component: HeroCard, hero: true },
+  // Страница-приветствие: без надписи «Листайте вниз» на обложке и
+  // с кнопкой «Дальше» прямо внутри карточки.
+  { path: '/intro', Component: Intro, intro: true },
+  { path: '/timeline', Component: Timeline },
+  { path: '/details', Component: Details },
+  { path: '/dress-code', Component: DressCode },
+  //Gift — предпоследняя страница, ведёт на анкету /rsvp
+  { path: '/gift', Component: Gift },
+];
 
-// Панель на весь экран: если контент не помещается — внутри появляется скролл,
-// а кнопка «Дальше» скрыта, пока пользователь не прокрутит контент до конца.
-function ScrollablePanel({ index, onRegister, children }) {
-  const contentRef = useRef(null);
-  const [atBottom, setAtBottom] = useState(false);
+function normalizePath(pathname) {
+  const clean = pathname.replace(/\/+$/, '');
+  return clean === '' ? '/' : clean;
+}
 
-  useEffect(() => {
-    const el = contentRef.current;
-    if (!el) return undefined;
-    // Панель «прокручиваемая», только если контент реально не помещается
-    const scrollable = el.scrollHeight > el.clientHeight + 4;
-    onRegister(index, scrollable);
-    setAtBottom(!scrollable || el.scrollTop + el.clientHeight >= el.scrollHeight - 4);
-
-    const handleScroll = () => {
-      if (el.scrollTop + el.clientHeight >= el.scrollHeight - 4) setAtBottom(true);
-    };
-    el.addEventListener('scroll', handleScroll, { passive: true });
-    return () => el.removeEventListener('scroll', handleScroll);
-  }, [index, onRegister]);
-
+// Страница на весь экран с обычным скроллом окна.
+function PageView({ page, nextPath, countdown, withFooter }) {
   const goToNext = () => {
-    const panels = document.querySelectorAll('[data-site-section]');
-    panels[index + 1]?.scrollIntoView({ behavior: 'auto', block: 'start' });
+    // Переход на следующую страницу через history API: работает кнопка «назад».
+    window.history.pushState(null, '', nextPath);
+    window.dispatchEvent(new Event('app:navigate'));
   };
 
+  const { Component } = page;
   return (
-    <div className="site-panel" data-site-section>
-      <div ref={contentRef} className={`panel-content${index === 0 ? ' panel-hero' : ''}`}>
-        {children}
+    <div className="site-panel">
+      <div className={`panel-content${page.hero ? ' panel-hero' : ''}${page.intro ? ' panel-intro' : ''}`}>
+        {Component === Details ? <Details countdown={countdown} /> : <Component />}
       </div>
-      {atBottom && (
+      {nextPath && (
         <button type="button" className="btn next-btn" onClick={goToNext}>
           Дальше ↓
         </button>
       )}
+      {withFooter && <Footer />}
     </div>
   );
 }
@@ -58,6 +55,8 @@ function ScrollablePanel({ index, onRegister, children }) {
 function App() {
 
   const [countdown, setCountdown] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
+  // Текущая страница по pathname; обновляется на popstate и при pushState-переходах.
+  const [path, setPath] = useState(() => normalizePath(window.location.pathname));
 
   useEffect(() => {
     const weddingDate = new Date('2027-07-31T16:10:00').getTime();
@@ -81,16 +80,37 @@ function App() {
     return () => clearInterval(timer);
   }, []);
 
+  // Роутинг по pathname: кнопки «назад/вперёд» (popstate) и собственные переходы.
+  useEffect(() => {
+    const onNavigate = () => setPath(normalizePath(window.location.pathname));
+    window.addEventListener('popstate', onNavigate);
+    window.addEventListener('app:navigate', onNavigate);
+    return () => {
+      window.removeEventListener('popstate', onNavigate);
+      window.removeEventListener('app:navigate', onNavigate);
+    };
+  }, []);
+
+  // При смене страницы сбрасываем скролл окна наверх.
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [path]);
+
+  const pageIndex = PAGES.findIndex((p) => p.path === path);
+  // Неизвестный путь — показываем главную (SPA fallback).
+  const page = pageIndex !== -1 ? PAGES[pageIndex] : PAGES[0];
+
   return (
     <div className="app">
       <main className="paper-main">
-        {SECTIONS.map((Section, index) => (
-          <ScrollablePanel key={Section.name} index={index}>
-            {Section === Details ? <Details countdown={countdown} /> : <Section />}
-          </ScrollablePanel>
-        ))}
-        <RSVP />
-        <Footer />
+        {/* Анкета (/rsvp) — последняя страница: без кнопки «Дальше», с футером.
+            На ней же показываем карточку контактов организатора (бывшая /contacts). */}
+        {path === '/rsvp' ? (
+          <PageView page={{ path, Component: RSVP }} nextPath={null} countdown={countdown} withFooter />
+        ) : (
+          // У последней страницы в списке (/gift) следующий шаг — анкета.
+          <PageView page={page} nextPath={PAGES[pageIndex + 1]?.path ?? '/rsvp'} countdown={countdown} />
+        )}
       </main>
     </div>
   );

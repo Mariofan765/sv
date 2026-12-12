@@ -13,9 +13,8 @@ function HeroCard() {
         <div className="hero-flourish">❧</div>
         <p className="hero-date">31 · 07 · 2027</p>
         <p className="hero-day">Суббота</p>
-        <a className="btn" href="#rsvp">Подтвердить присутствие</a>
+        <a className="btn" href="/rsvp">Подтвердить присутствие</a>
       </div>
-      <p className="scroll-note">Листайте вниз</p>
     </section>
   );
 }

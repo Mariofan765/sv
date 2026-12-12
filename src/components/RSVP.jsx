@@ -141,6 +141,21 @@ function RSVP() {
         </button>
         <p className="privacy-note">Ответ увидят только Алексей и Анна.</p>
       </form>
+
+      {/* Карточка организатора — перенесена со страницы «Мы на связи» (/contacts) */}
+      <div className="rsvp-contacts">
+        <p className="eyebrow">Остались вопросы?</p>
+        <h3>Мы на связи</h3>
+        <div className="contacts">
+          <a href="tel:+79601237105">
+            <span className="icon-seal" aria-hidden="true">✆</span>
+            <span>
+              <small>Алла, организатор</small>
+              +7 960 123 71 05
+            </span>
+          </a>
+        </div>
+      </div>
     </section>
   );
 }

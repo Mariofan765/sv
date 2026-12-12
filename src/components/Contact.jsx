@@ -20,6 +20,9 @@ function Contact() {
           </a>
         ))}
       </div>
+      <p className="contacts-cta">
+        <a className="btn" href="/rsvp">Заполнить анкету гостя</a>
+      </p>
     </section>
   );
 }
