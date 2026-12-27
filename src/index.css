@@ -283,15 +283,6 @@ h3 {
   height: 64px;
 }
 
-/* Скролл-подсказка в hero */
-.scroll-note {
-  font-family: var(--font-sans);
-  font-size: 16px;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: #7e786c;
-}
-
 /* Адаптив заголовков */
 @media (max-width: 768px) {
   h1 {
