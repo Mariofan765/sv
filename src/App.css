@@ -55,9 +55,14 @@ body {
   overflow: hidden;
 }
 
-/* Кнопка перехода к следующему блоку */
-.next-btn {
-  margin: clamp(16px, 3vh, 40px) auto 0;
+/* Ряд кнопок панели: «Назад» (всегда, кроме первой панели)
+   и «Дальше» (появляется после прокрутки контента до конца) */
+.panel-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(12px, 2vw, 22px);
+  margin: clamp(16px, 3vh, 40px) auto clamp(10px, 2vh, 22px);
   flex-shrink: 0;
 }
 
@@ -107,7 +112,8 @@ body {
   margin: 18px 0 6px;
 }
 
-/* Подпись «Листайте вниз» скрыта: навигация теперь только по кнопке */
+/* Подпись «Листайте вниз» и день недели скрыты: навигация теперь только по кнопке */
+.panel-hero .scroll-note,
 .panel-hero .hero-day {
   display: none;
 }
@@ -788,6 +794,9 @@ body {
    RSVP
    ======================================== */
 
+/* Анкета теперь обычная панель (ScrollablePanel): внутренний скролл
+   и кнопки «Назад»/«Дальше» обеспечивает каркас .site-panel/.panel-content */
+
 .rsvp-intro {
   max-width: 640px;
   margin: 0 auto 48px;
@@ -1034,6 +1043,15 @@ body {
   font-family: var(--font-sans);
   font-size: 16px;
   color: var(--muted);
+}
+
+/* Блок контактов организатора под анкетой (перенесён с панели «Мы на связи») */
+.rsvp-contacts {
+  margin-top: clamp(30px, 5vh, 56px);
+}
+
+.rsvp-contacts .contacts {
+  margin-top: 20px;
 }
 
 /* ========================================

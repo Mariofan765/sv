@@ -8,16 +8,16 @@ import Details from './components/Details';
 import DressCode from './components/DressCode';
 import Gift from './components/Gift';
 import RSVP from './components/RSVP';
-import Contact from './components/Contact';
 import Footer from './components/Footer';
 
-// Порядок блоков для кнопок «дальше»: все секции, кроме анкеты (RSVP),
-// которая остаётся последней и без кнопки перехода.
-const SECTIONS = [HeroCard, Intro, Timeline, Details, DressCode, Gift, Contact];
+// Порядок блоков для кнопок «Дальше»/«Назад»: все секции по очереди.
+// Анкета (RSVP) идёт последней: у неё есть «Назад», но нет «Дальше».
+const SECTIONS = [HeroCard, Intro, Timeline, Details, DressCode, Gift, RSVP];
 
 // Панель на весь экран: если контент не помещается — внутри появляется скролл,
 // а кнопка «Дальше» скрыта, пока пользователь не прокрутит контент до конца.
-function ScrollablePanel({ index, onRegister, children }) {
+// Кнопка «Назад» показывается на всех панелях, кроме первой.
+function ScrollablePanel({ index, isLast, children }) {
   const contentRef = useRef(null);
   const [atBottom, setAtBottom] = useState(false);
 
@@ -26,7 +26,6 @@ function ScrollablePanel({ index, onRegister, children }) {
     if (!el) return undefined;
     // Панель «прокручиваемая», только если контент реально не помещается
     const scrollable = el.scrollHeight > el.clientHeight + 4;
-    onRegister(index, scrollable);
     setAtBottom(!scrollable || el.scrollTop + el.clientHeight >= el.scrollHeight - 4);
 
     const handleScroll = () => {
@@ -34,22 +33,39 @@ function ScrollablePanel({ index, onRegister, children }) {
     };
     el.addEventListener('scroll', handleScroll, { passive: true });
     return () => el.removeEventListener('scroll', handleScroll);
-  }, [index, onRegister]);
+  }, [index]);
 
   const goToNext = () => {
     const panels = document.querySelectorAll('[data-site-section]');
     panels[index + 1]?.scrollIntoView({ behavior: 'auto', block: 'start' });
   };
 
+  const goToPrev = () => {
+    const panels = document.querySelectorAll('[data-site-section]');
+    panels[index - 1]?.scrollIntoView({ behavior: 'auto', block: 'start' });
+  };
+
+  const showPrev = index > 0;
+  const showNext = atBottom && !isLast;
+
   return (
     <div className="site-panel" data-site-section>
       <div ref={contentRef} className={`panel-content${index === 0 ? ' panel-hero' : ''}`}>
         {children}
       </div>
-      {atBottom && (
-        <button type="button" className="btn next-btn" onClick={goToNext}>
-          Дальше ↓
-        </button>
+      {(showPrev || showNext) && (
+        <div className="panel-nav">
+          {showPrev && (
+            <button type="button" className="btn prev-btn" onClick={goToPrev}>
+              Назад ↑
+            </button>
+          )}
+          {showNext && (
+            <button type="button" className="btn next-btn" onClick={goToNext}>
+              Дальше ↓
+            </button>
+          )}
+        </div>
       )}
     </div>
   );
@@ -85,11 +101,10 @@ function App() {
     <div className="app">
       <main className="paper-main">
         {SECTIONS.map((Section, index) => (
-          <ScrollablePanel key={Section.name} index={index}>
+          <ScrollablePanel key={Section.name} index={index} isLast={index === SECTIONS.length - 1}>
             {Section === Details ? <Details countdown={countdown} /> : <Section />}
           </ScrollablePanel>
         ))}
-        <RSVP />
         <Footer />
       </main>
     </div>

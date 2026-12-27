@@ -17,6 +17,9 @@ function normalizePhone(raw) {
   return `+7 ${national.slice(0, 3)} ${national.slice(3, 6)}-${national.slice(6, 8)}-${national.slice(8, 10)}`;
 }
 
+// Контакт организатора для вопросов гостей — блок под анкетой
+const organizer = { role: 'Алла, организатор', phone: '+7 960 123 71 05', href: 'tel:+79601237105' };
+
 function RSVP() {
   const [status, setStatus] = useState('idle'); // idle | sending | saved | error
   const [errors, setErrors] = useState({});
@@ -50,10 +53,20 @@ function RSVP() {
 
     setStatus('sending');
     try {
+      // Radio-кнопки (присутствие, транспорт) собираем через FormData:
+      // без этого их выбор не попадал в запрос и сервер ставил значения по умолчанию
+      const formData = new FormData(formRef.current);
       const res = await fetch('/api/rsvp', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...values, guests: formRef.current.guests.value }),
+        body: JSON.stringify({
+          name: values.name,
+          phone: values.phone,
+          guests: formData.get('guests'),
+          attendance: formData.get('attendance'),
+          transport: formData.get('transport'),
+          'return-transport': formData.get('return-transport'),
+        }),
       });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       setStatus('saved');
@@ -141,6 +154,19 @@ function RSVP() {
         </button>
         <p className="privacy-note">Ответ увидят только Алексей и Анна.</p>
       </form>
+
+      <div className="rsvp-contacts">
+        <p className="eyebrow">Остались вопросы?</p>
+        <div className="contacts">
+          <a href={organizer.href}>
+            <span className="icon-seal" aria-hidden="true">✆</span>
+            <span>
+              <small>{organizer.role}</small>
+              {organizer.phone}
+            </span>
+          </a>
+        </div>
+      </div>
     </section>
   );
 }
